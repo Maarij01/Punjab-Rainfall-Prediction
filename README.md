@@ -7,6 +7,7 @@ This package combines the user's uploaded trained artifacts with a Flask API and
 - `models/rain_classifier.joblib` and `models/rain_amount_regressor.joblib`: supplied by the user.
 - `reports/model_metrics.json` and `reports/cleaning_report.json`: supplied by the user.
 - `data/raw/punjab_rainfall_raw_reconstructed.csv`: raw-format export reconstructed from the supplied cleaned table. The original raw CSV was NOT included in the uploaded artifact ZIP, so this is not claimed to be the untouched original download.
+- website : https://ram-see-spectacular-architects.trycloudflare.com
 
 ## Run locally (Windows)
 1. Install Python 3.10+.
@@ -18,7 +19,7 @@ This package combines the user's uploaded trained artifacts with a Flask API and
    pip install -r requirements.txt
    python app.py
    ```
-4. Open http://127.0.0.1:5000
+4. Open https://ram-see-spectacular-architects.trycloudflare.com
 
 ## Deploy to Render
 - Push this folder to GitHub.
