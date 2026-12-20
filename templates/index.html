@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monsoon | Punjab Rainfall Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--navy:#102b3b;--teal:#167d78;--mint:#9be1d2;--ink:#142c3c;--muted:#718391;--bg:#f4f7f5;--line:#e4ece8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}.nav{height:72px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid var(--line)}.brand{font:800 20px Manrope;color:var(--navy);letter-spacing:-1px}.brand span{color:var(--teal)}.nav small{color:var(--muted);font-weight:600}.hero{margin:35px auto 0;width:86%;min-height:390px;border-radius:28px;padding:60px 7%;position:relative;overflow:hidden;background:radial-gradient(circle at 85% 20%,#a0e4d333,transparent 28%),linear-gradient(115deg,#102b3b,#145263 55%,#167d78);color:white}.hero:after{content:"☁";position:absolute;right:9%;top:22%;font-size:170px;color:#ffffffb8;filter:drop-shadow(0 15px 15px #092d3d88)}.eyebrow{color:var(--mint);font-size:11px;letter-spacing:3px;font-weight:700}.hero h1{font:800 clamp(40px,6vw,68px)/1.08 Manrope;margin:20px 0}.hero h1 span{color:var(--mint)}.hero p{max-width:560px;color:#d2e5e7;line-height:1.8}.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.pills span{border:1px solid #ffffff40;border-radius:30px;padding:8px 13px;font-size:12px}.wrap{max-width:1180px;margin:25px auto 70px;padding:0 24px}.search{background:#fff;border:1px solid var(--line);border-radius:20px;padding:25px;display:flex;align-items:end;gap:18px;flex-wrap:wrap;box-shadow:0 12px 35px #123b4a10}.search h2{font:700 21px Manrope;margin:0}.search p{color:var(--muted);font-size:13px;margin:7px 0 0}.field{flex:1;min-width:230px}.field label{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:8px}input{width:100%;padding:14px;border:1px solid #dce7e2;border-radius:11px;font-size:15px;outline:none}input:focus{border-color:var(--teal)}button{border:0;border-radius:11px;background:linear-gradient(120deg,#167d78,#2c9c8e);color:white;font-weight:700;padding:15px 23px;cursor:pointer}button:disabled{opacity:.6}.status{min-height:28px;padding:12px 4px;color:var(--muted);font-size:13px}.hidden{display:none!important}.head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 16px}.head h2{font:700 23px Manrope;margin:0}.tag{background:#e0f1e9;color:#267b65;padding:7px 11px;border-radius:20px;font-size:11px;font-weight:700}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card,.panel,.day{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}.card small{color:var(--muted)}.card strong{display:block;font:800 30px Manrope;margin:12px 0;color:var(--teal)}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}.day{text-align:center;padding:14px 7px}.day small{color:var(--muted)}.day b{display:block;margin:10px 0;color:var(--teal);font-size:17px}.lower{display:grid;grid-template-columns:1.2fr .8fr;gap:15px;margin-top:16px}.panel h3{font:700 17px Manrope;margin:0 0 7px}.panel p{font-size:12px;color:var(--muted)}.chart{height:260px}.empty{text-align:center;border:1px dashed #cbdad4;border-radius:16px;padding:35px;color:var(--muted);margin-top:12px}.footer{background:var(--navy);color:#c8dce0;padding:25px 7%;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}@media(max-width:760px){.hero{width:92%;padding:40px 7%;min-height:430px}.hero:after{opacity:.25;right:0;top:45%}.wrap{padding:0 4%}.cards{grid-template-columns:1fr}.week{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.nav{padding:0 5%}}
+</style></head><body>
+<header class="nav"><div class="brand">MONSOON<span>.</span></div><small>WEATHER INTELLIGENCE · PUNJAB, PAKISTAN</small></header>
+<section class="hero"><div class="eyebrow">MACHINE LEARNING · LOCAL RAINFALL INSIGHTS</div><h1>Know the rain.<br><span>Plan ahead.</span></h1><p>Explore rainfall predictions for cities across Punjab, powered by historical weather data and your trained machine-learning models.</p><div class="pills"><span>✦ Random Forest ML</span><span>☂ 8 Punjab cities</span><span>◷ 7-day outlook</span></div></section>
+<main class="wrap">
+<section class="search"><div style="flex:1 1 250px"><h2>Find your city's forecast</h2><p>Enter a city in Punjab to view its rainfall prediction.</p></div><div class="field"><label for="city">CITY NAME</label><input id="city" list="cities" placeholder="Type e.g. Lahore"><datalist id="cities"><option>Lahore</option><option>Faisalabad</option><option>Multan</option><option>Rawalpindi</option><option>Sialkot</option><option>Bahawalpur</option><option>Gujranwala</option><option>Dera Ghazi Khan</option></datalist></div><button id="go" onclick="predict()">Get prediction →</button></section>
+<div class="status" id="status">Choose a city to get started.</div><section id="output" class="hidden">
+<div class="head"><h2 id="title">Rainfall outlook</h2><span class="tag">MODEL OUTPUT</span></div>
+<div class="cards"><div class="card"><small>Rain probability · first day</small><strong id="prob">—</strong><small>Classifier probability</small></div><div class="card"><small>Estimated rainfall · first day</small><strong id="mm">—</strong><small>Regression estimate</small></div><div class="card"><small>Prediction</small><strong id="label">—</strong><small>Rain / No Rain</small></div></div>
+<div class="head"><h2>Next seven days</h2></div><div class="week" id="week"></div>
+<div class="lower"><div class="panel"><h3>Historical rainfall pattern</h3><p>Average daily rainfall by calendar month in the cleaned dataset.</p><div class="chart"><canvas id="chart"></canvas></div></div><div class="panel"><h3>About this prediction</h3><p>Rain probability comes from your classifier. Estimated rainfall is produced by your regression model when rain is classified as likely.</p><p style="background:#fff7e8;padding:12px;border-radius:10px;color:#856b3d">Experimental academic output only. Not an official weather forecast or safety warning.</p></div></div></section>
+<section class="empty" id="empty">🌦️<br><b>Your city forecast will appear here.</b><br>Enter a supported city above and click Get prediction.</section>
+</main><footer class="footer"><b>MONSOON. · Punjab Rainfall Prediction</b><span>Introduction to Data Science Project</span></footer>
+<script>
+let chart;
+const supported=["Lahore","Faisalabad","Multan","Rawalpindi","Sialkot","Bahawalpur","Gujranwala","Dera Ghazi Khan"];
+function dateLabel(s){return new Date(s+"T00:00:00").toLocaleDateString("en-PK",{weekday:"short",day:"numeric",month:"short"});}
+async function predict(){
+ const typed=document.getElementById("city").value.trim(), city=supported.find(x=>x.toLowerCase()===typed.toLowerCase());
+ const status=document.getElementById("status"),btn=document.getElementById("go");
+ if(!city){status.textContent="Please enter one of: "+supported.join(", ");return;}
+ btn.disabled=true;status.textContent="Getting forecast inputs and running your ML models...";
+ try{
+  const r=await fetch("/api/predict?city="+encodeURIComponent(city)),d=await r.json();if(!r.ok)throw Error(d.error||"Prediction failed");
+  if(!d.results?.length)throw Error("No results returned");
+  const first=d.results[0];document.getElementById("title").textContent=city+" rainfall outlook";
+  document.getElementById("prob").textContent=Number(first.probability).toFixed(1)+"%";
+  document.getElementById("mm").textContent=Number(first.rainfall_mm).toFixed(1)+" mm";
+  document.getElementById("label").textContent=first.prediction;
+  const week=document.getElementById("week");week.replaceChildren();
+  d.results.forEach(x=>{const el=document.createElement("div");el.className="day";el.innerHTML="<small>"+dateLabel(x.date)+"</small><div style='font-size:24px;margin:9px'>"+(x.prediction==="Rain"?"🌧️":"🌤️")+"</div><b>"+Number(x.probability).toFixed(0)+"%</b><small>"+Number(x.rainfall_mm).toFixed(1)+" mm</small>";week.appendChild(el);});
+  document.getElementById("output").classList.remove("hidden");document.getElementById("empty").classList.add("hidden");
+  status.textContent="Prediction generated for "+city+".";
+  await history(city);
+ }catch(e){status.textContent="Could not generate prediction: "+e.message;}
+ finally{btn.disabled=false;}
+}
+async function history(city){
+ try{
+  const r=await fetch("/api/history?city="+encodeURIComponent(city)),d=await r.json();if(!r.ok)throw Error(d.error);
+  if(chart)chart.destroy();const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  chart=new Chart(document.getElementById("chart"),{type:"bar",data:{labels:d.months.map(m=>months[m-1]),datasets:[{data:d.rainfall,backgroundColor:"#55b7a8",borderRadius:6,label:"Mean rainfall (mm)"}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}});
+ }catch(e){console.warn(e);}
+}
+document.getElementById("city").addEventListener("keydown",e=>{if(e.key==="Enter")predict();});
+</script></body></html>
